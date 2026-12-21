@@ -4,35 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mike DeGregory</title>
-<meta name="description" content="The personal website of Mike DeGregory. Coming soon.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
+<meta name="description" content="Mike DeGregory: about, CV, ventures, projects and contact. Auch auf Deutsch.">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* Runs before the page draws, so the right language shows at once. */
+{ let l; try { l = localStorage.getItem('lang') } catch {}
+  if (l !== 'en' && l !== 'de') l = (navigator.language || '').startsWith('de') ? 'de' : 'en';
+  document.documentElement.lang = l; document.documentElement.classList.add('js'); }
+</script>
 </head>
-<body class="soon">
+<body>
 
-<header class="hero">
-  <nav aria-label="Main">
-    <a class="name" href="/">Mike DeGregory</a>
-  </nav>
+<!-- HOW TO EDIT
+     Every text is written twice: <span lang="en"> and <span lang="de">. Change both.
+     <mark class="todo"> marks a placeholder. Replace the words and remove the mark tags.
+     Remove the "Draft" line in the footer before going live. -->
 
-  <div class="intro" id="top">
-    <h1>Hi, I'm Mike DeGregory.</h1>
-    <p>My new website is on its way. Please check back soon.</p>
-  </div>
-
-  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".62"/></linearGradient>
-      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop class="w1" offset="0"/><stop class="w2" offset="1"/></linearGradient>
-      <g id="pine">
+<!-- The landscape, drawn once. The backdrop and each tile show a different part of it. -->
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <g id="pine">
         <path d="M-4 0h8v-24h-8z" fill="var(--trunk)"/>
         <path d="M0-150C-8-120-20-104-26-98q8 2 12 0-10 26-28 40 10 2 18-1-10 22-30 37 30 12 54 12t54-12Q34-37 24-59q8 3 18 1-18-14-28-40 4 2 12 0C20-104 8-120 0-150z" fill="var(--pine)"/>
         <path d="M0-150C8-120 20-104 26-98q-8 2-12 0 10 26 28 40-10 2-18-1 10 22 30 37Q30-12 8-10 16-60 0-150z" fill="var(--pine-lit)"/>
       </g>
-    </defs>
-    <rect width="1440" height="900" fill="url(#sky)"/>
+    <g id="world">
     <circle cx="1110" cy="395" r="150" fill="var(--sun)" opacity=".18"/>
     <circle cx="1110" cy="395" r="78" fill="var(--sun)"/>
     <!-- far range -->
@@ -44,7 +41,9 @@
     <path d="M1000 640c90-30 150-100 220-150 26-18 44-34 66-40 50 30 90 70 154 92v98z" fill="var(--mid)"/>
     <path d="M1286 450c50 30 90 70 154 92v98h-90c-10-70-50-120-64-190z" fill="var(--mid-lit)"/>
     <!-- lake -->
-    <path d="M0 625h1440v200H0z" fill="url(#water)"/>
+    <path d="M0 625h1440v200H0z" fill="var(--water)"/>
+    <path d="M0 625h1440v60H0z" fill="url(#shine)"/>
+    <g><path d="M770 694h74l-12 14h-50z" fill="var(--roof)"/><path d="M804 636v54h-30q22-20 30-54z" fill="var(--snow)"/><path d="M810 644v46h24q-18-16-24-46z" fill="var(--sun)"/></g>
     <g fill="var(--sun)"><path d="M1040 645h140q8 4 0 8h-140q-8-4 0-8zM1062 669h110q8 4 0 8h-110q-8-4 0-8zM1050 695h84q8 4 0 8h-84q-8-4 0-8zM1086 721h70q8 4 0 8h-70q-8-4 0-8z" opacity=".75"/></g>
     <path d="M0 632c200-26 380-22 560-4-160 18-380 22-560 20z" fill="var(--shore)"/>
     <!-- near land -->
@@ -62,9 +61,146 @@
     <use href="#pine" transform="translate(560 812) scale(1)"/><use href="#pine" transform="translate(120 770) scale(1.1)"/>
     <use href="#pine" transform="translate(40 800) scale(1.6)"/><use href="#pine" transform="translate(200 780) scale(.8)"/>
     <path d="M0 850c300-40 520 10 760 22 260 12 460-30 680-34v62H0z" fill="var(--front)"/>
-  </svg>
+    </g>
+  </defs>
+</svg>
+<svg class="backdrop" viewBox="0 -170 1440 1070" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+
+<header class="bar glass">
+  <a class="brand" href="#home">Mike DeGregory</a>
+  <nav class="top" data-label="Main menu|Hauptmenü">
+    <ul>
+      <li><a href="#home"><span lang="en">Home</span><span lang="de">Startseite</span></a></li>
+      <li><a href="#about"><span lang="en">About</span><span lang="de">Über mich</span></a></li>
+      <li><a href="#cv"><span lang="en">CV</span><span lang="de">Lebenslauf</span></a></li>
+      <li><a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a></li>
+    </ul>
+  </nav>
+  <div class="lang" role="group" data-label="Language|Sprache">
+    <button type="button" id="lang-en" data-lang="en" title="English">EN</button>
+    <button type="button" id="lang-de" data-lang="de" title="Deutsch">DE</button>
+  </div>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" data-label="Menu|Menü"><i></i><i></i><i></i></button>
 </header>
 
-<footer><span>© 2026 Mike DeGregory</span></footer>
+<nav class="menu" id="menu" data-label="Main menu|Hauptmenü">
+  <ul>
+    <li><a href="#home"><span lang="en">Home</span><span lang="de">Startseite</span></a></li>
+    <li><a href="#about"><span lang="en">About</span><span lang="de">Über mich</span></a></li>
+    <li><a href="#cv"><span lang="en">CV</span><span lang="de">Lebenslauf</span></a></li>
+    <li><a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="view" id="home" data-title="Mike DeGregory|Mike DeGregory">
+    <div class="hero">
+      <h1 tabindex="-1">Mike DeGregory</h1>
+      <p><mark class="todo"><span lang="en">One sentence on what you do and where you are based.</span><span lang="de">Ein Satz dazu, was du machst und wo du lebst.</span></mark></p>
+      <p class="pills"><a class="pill" href="#about"><span lang="en">About me</span><span lang="de">Über mich</span></a> <a class="pill clear" href="#contact"><span lang="en">Get in touch</span><span lang="de">Kontakt aufnehmen</span></a></p>
+    </div>
+    <!-- Two tiles per row on a computer, one on a phone. Copy an <article> to add a tile. -->
+    <div class="tiles">
+      <article class="tile glass">
+        <div class="words">
+          <h2><span lang="en">About me</span><span lang="de">Über mich</span></h2>
+          <p><mark class="todo"><span lang="en">One line on who you are.</span><span lang="de">Ein Satz dazu, wer du bist.</span></mark></p>
+          <a class="pill" href="#about"><span lang="en">Read more</span><span lang="de">Mehr erfahren</span></a>
+        </div>
+        <svg class="art dusk" viewBox="1040 610 340 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+      </article>
+      <article class="tile glass">
+        <div class="words">
+          <h2><span lang="en">CV</span><span lang="de">Lebenslauf</span></h2>
+          <p><mark class="todo"><span lang="en">One line on your career so far.</span><span lang="de">Ein Satz zu deinem Werdegang.</span></mark></p>
+          <a class="pill" href="#cv"><span lang="en">View CV</span><span lang="de">Lebenslauf ansehen</span></a>
+        </div>
+        <svg class="art noon" viewBox="560 290 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+      </article>
+      <article class="tile glass">
+        <div class="words">
+          <h2><mark class="todo"><span lang="en">First venture</span><span lang="de">Erstes Unternehmen</span></mark></h2>
+          <p><mark class="todo"><span lang="en">What it does and who it is for.</span><span lang="de">Was es macht und für wen.</span></mark></p>
+          <p class="where"><mark class="todo"><span lang="en">Link to the website</span><span lang="de">Link zur Website</span></mark></p>
+        </div>
+        <svg class="art night" viewBox="860 300 480 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+      </article>
+      <article class="tile glass">
+        <div class="words">
+          <h2><mark class="todo"><span lang="en">Second venture</span><span lang="de">Zweites Unternehmen</span></mark></h2>
+          <p><mark class="todo"><span lang="en">What it does and who it is for.</span><span lang="de">Was es macht und für wen.</span></mark></p>
+          <p class="where"><mark class="todo"><span lang="en">Link to the website</span><span lang="de">Link zur Website</span></mark></p>
+        </div>
+        <svg class="art fall" viewBox="0 590 400 248" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+      </article>
+      <article class="tile glass">
+        <div class="words">
+          <h2><mark class="todo"><span lang="en">First project</span><span lang="de">Erstes Projekt</span></mark></h2>
+          <p><mark class="todo"><span lang="en">What you made and why.</span><span lang="de">Was du gemacht hast und warum.</span></mark></p>
+          <p class="where"><mark class="todo"><span lang="en">Link to the website</span><span lang="de">Link zur Website</span></mark></p>
+        </div>
+        <svg class="art dawn" viewBox="640 590 330 204" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+      </article>
+      <article class="tile glass">
+        <div class="words">
+          <h2><mark class="todo"><span lang="en">Second project</span><span lang="de">Zweites Projekt</span></mark></h2>
+          <p><mark class="todo"><span lang="en">What you made and why.</span><span lang="de">Was du gemacht hast und warum.</span></mark></p>
+          <p class="where"><mark class="todo"><span lang="en">Link to the website</span><span lang="de">Link zur Website</span></mark></p>
+        </div>
+        <svg class="art mint" viewBox="480 600 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="about" data-title="About – Mike DeGregory|Über mich – Mike DeGregory">
+    <div class="page glass">
+      <h1 tabindex="-1"><span lang="en">About me</span><span lang="de">Über mich</span></h1>
+      <div class="about">
+        <figure><svg class="art dusk" viewBox="1070 610 230 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg><figcaption><mark class="todo"><span lang="en">Your photo goes here</span><span lang="de">Hier kommt dein Foto hin</span></mark></figcaption></figure>
+        <div class="prose">
+          <p><mark class="todo"><span lang="en">Two or three sentences on who you are, what you work on now and what you care about.</span><span lang="de">Zwei oder drei Sätze dazu, wer du bist, woran du arbeitest und was dir wichtig ist.</span></mark></p>
+          <p><mark class="todo"><span lang="en">A short paragraph on how you got here.</span><span lang="de">Ein kurzer Absatz über deinen Weg hierher.</span></mark></p>
+          <p><mark class="todo"><span lang="en">A line about life outside work.</span><span lang="de">Ein Satz über dein Leben neben der Arbeit.</span></mark></p>
+          <p class="pills"><a class="pill" href="#cv"><span lang="en">View CV</span><span lang="de">Lebenslauf ansehen</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="cv" data-title="CV – Mike DeGregory|Lebenslauf – Mike DeGregory">
+    <div class="page glass">
+      <h1 tabindex="-1"><span lang="en">CV</span><span lang="de">Lebenslauf</span></h1>
+      <h2><span lang="en">Experience</span><span lang="de">Berufserfahrung</span></h2>
+      <ol class="cv">
+        <li><p class="when"><mark class="todo"><span lang="en">Dates</span><span lang="de">Zeitraum</span></mark></p><div><h3><mark class="todo"><span lang="en">Current role, company</span><span lang="de">Aktuelle Position, Firma</span></mark></h3><p><mark class="todo"><span lang="en">What you do there.</span><span lang="de">Was du dort machst.</span></mark></p></div></li>
+        <li><p class="when"><mark class="todo"><span lang="en">Dates</span><span lang="de">Zeitraum</span></mark></p><div><h3><mark class="todo"><span lang="en">Earlier role, company</span><span lang="de">Frühere Position, Firma</span></mark></h3><p><mark class="todo"><span lang="en">What you did, and a result worth knowing.</span><span lang="de">Was du gemacht hast, mit einem wichtigen Ergebnis.</span></mark></p></div></li>
+      </ol>
+      <h2><span lang="en">Education</span><span lang="de">Ausbildung</span></h2>
+      <ol class="cv">
+        <li><p class="when"><mark class="todo"><span lang="en">Dates</span><span lang="de">Zeitraum</span></mark></p><div><h3><mark class="todo"><span lang="en">Degree or program, school</span><span lang="de">Abschluss, Hochschule</span></mark></h3><p><mark class="todo"><span lang="en">Focus or thesis.</span><span lang="de">Schwerpunkt oder Abschlussarbeit.</span></mark></p></div></li>
+      </ol>
+      <h2><span lang="en">Skills and languages</span><span lang="de">Kenntnisse und Sprachen</span></h2>
+      <p><mark class="todo"><span lang="en">Your main skills, and the languages you speak.</span><span lang="de">Deine wichtigsten Kenntnisse und die Sprachen, die du sprichst.</span></mark></p>
+    </div>
+  </section>
+
+  <section class="view" id="contact" data-title="Contact – Mike DeGregory|Kontakt – Mike DeGregory">
+    <div class="page glass">
+      <h1 tabindex="-1"><span lang="en">Contact</span><span lang="de">Kontakt</span></h1>
+      <dl class="contact">
+        <div><dt><span lang="en">Email</span><span lang="de">E-Mail</span></dt><dd><mark class="todo"><span lang="en">The address you want public</span><span lang="de">Die Adresse, die öffentlich sein soll</span></mark></dd></div>
+        <div><dt>LinkedIn</dt><dd><mark class="todo"><span lang="en">Link to your profile</span><span lang="de">Link zu deinem Profil</span></mark></dd></div>
+        <div><dt><span lang="en">Location</span><span lang="de">Ort</span></dt><dd><mark class="todo"><span lang="en">City and country</span><span lang="de">Stadt und Land</span></mark></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="glass">
+  <p>© 2026 Mike DeGregory</p>
+  <p><span lang="en">Draft. Highlighted text is a placeholder.</span><span lang="de">Entwurf. Markierter Text ist ein Platzhalter.</span></p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
