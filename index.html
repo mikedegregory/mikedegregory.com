@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mike DeGregory</title>
 <meta name="description" content="Mike DeGregory: about, CV, ventures, projects and contact. Auch auf Deutsch.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <script>
 /* Runs before the page draws, so the right language shows at once. */
 { let l; try { l = localStorage.getItem('lang') } catch {}
@@ -17,54 +17,7 @@
 
 <!-- HOW TO EDIT
      Every text is written twice: <span lang="en"> and <span lang="de">. Change both.
-     <mark class="todo"> marks a placeholder. Replace the words and remove the mark tags.
-     Remove the "Draft" line in the footer before going live. -->
-
-<!-- The landscape, drawn once. The backdrop and each tile show a different part of it. -->
-<svg width="0" height="0" class="defs" aria-hidden="true">
-  <defs>
-    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <g id="pine">
-        <path d="M-4 0h8v-24h-8z" fill="var(--trunk)"/>
-        <path d="M0-150C-8-120-20-104-26-98q8 2 12 0-10 26-28 40 10 2 18-1-10 22-30 37 30 12 54 12t54-12Q34-37 24-59q8 3 18 1-18-14-28-40 4 2 12 0C20-104 8-120 0-150z" fill="var(--pine)"/>
-        <path d="M0-150C8-120 20-104 26-98q-8 2-12 0 10 26 28 40-10 2-18-1 10 22 30 37Q30-12 8-10 16-60 0-150z" fill="var(--pine-lit)"/>
-      </g>
-    <g id="world">
-    <circle cx="1110" cy="395" r="150" fill="var(--sun)" opacity=".18"/>
-    <circle cx="1110" cy="395" r="78" fill="var(--sun)"/>
-    <!-- far range -->
-    <path d="M0 560C90 520 150 470 230 455c60 10 100 50 170 55 80-20 130-95 215-120 60 15 95 70 160 92 70-10 120-60 190-74 80 12 130 74 200 82 80-8 130-60 190-66 40 8 60 20 85 30V640H0z" fill="var(--far)"/>
-    <!-- main peaks -->
-    <path d="M330 640C450 600 560 520 640 430c40-46 70-90 104-112 34 28 60 84 108 122 40 30 70 34 104 70 60 60 130 100 220 130z" fill="var(--mid)"/>
-    <path d="M744 318c34 28 60 84 108 122 40 30 70 34 104 70 60 60 130 100 220 130H850c-30-60-10-100-50-150-30-40-30-110-56-172z" fill="var(--mid-lit)"/>
-    <path d="M744 318c-22 14-44 40-68 70 20 4 30 18 46 10 14 14 26 6 36 24 12-8 24 2 40-8-20-34-34-74-54-96z" fill="var(--snow)"/>
-    <path d="M1000 640c90-30 150-100 220-150 26-18 44-34 66-40 50 30 90 70 154 92v98z" fill="var(--mid)"/>
-    <path d="M1286 450c50 30 90 70 154 92v98h-90c-10-70-50-120-64-190z" fill="var(--mid-lit)"/>
-    <!-- lake -->
-    <path d="M0 625h1440v200H0z" fill="var(--water)"/>
-    <path d="M0 625h1440v60H0z" fill="url(#shine)"/>
-    <g><path d="M770 694h74l-12 14h-50z" fill="var(--roof)"/><path d="M804 636v54h-30q22-20 30-54z" fill="var(--snow)"/><path d="M810 644v46h24q-18-16-24-46z" fill="var(--sun)"/></g>
-    <g fill="var(--sun)"><path d="M1040 645h140q8 4 0 8h-140q-8-4 0-8zM1062 669h110q8 4 0 8h-110q-8-4 0-8zM1050 695h84q8 4 0 8h-84q-8-4 0-8zM1086 721h70q8 4 0 8h-70q-8-4 0-8z" opacity=".75"/></g>
-    <path d="M0 632c200-26 380-22 560-4-160 18-380 22-560 20z" fill="var(--shore)"/>
-    <!-- near land -->
-    <path d="M0 720c180-30 330-10 470 40 180 60 330 60 500 20 170-38 320-50 470-20v140H0z" fill="var(--hill)"/>
-    <path d="M730 900c10-50 60-58 130-66 60-8 74-20 40-32-20-8-16-14 10-22l16 0c-14 10-12 14 12 20 60 18 40 44-30 56-60 10-70 20-62 44z" fill="var(--path)"/>
-    <!-- cabin -->
-    <g>
-      <path d="M1150 790h120v14h-150z" fill="var(--pine)" opacity=".5"/>
-      <path d="M1160 728h100v68h-100z" fill="var(--wall)"/><path d="M1228 728h32v68h-32z" fill="var(--wall-lit)"/>
-      <path d="M1146 734l64-50 64 50z" fill="var(--roof)"/><path d="M1236 676h14v36l-14-12z" fill="var(--roof)"/>
-      <path d="M1174 748h24v22h-24z" fill="var(--glow)"/><path d="M1206 750h18v46h-18z" fill="var(--roof)"/>
-    </g>
-    <use href="#pine" transform="translate(1330 812) scale(1.25)"/><use href="#pine" transform="translate(1398 832) scale(1.6)"/>
-    <use href="#pine" transform="translate(1086 804) scale(.8)"/><use href="#pine" transform="translate(620 822) scale(.75)"/>
-    <use href="#pine" transform="translate(560 812) scale(1)"/><use href="#pine" transform="translate(120 770) scale(1.1)"/>
-    <use href="#pine" transform="translate(40 800) scale(1.6)"/><use href="#pine" transform="translate(200 780) scale(.8)"/>
-    <path d="M0 850c300-40 520 10 760 22 260 12 460-30 680-34v62H0z" fill="var(--front)"/>
-    </g>
-  </defs>
-</svg>
-<svg class="backdrop" viewBox="0 -120 1440 1020" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><use href="#world"/></svg>
+    -->
 
 <header class="bar glass">
   <a class="brand" href="#home">Mike DeGregory</a>
@@ -107,7 +60,7 @@
           <p><span lang="en">Authentic, passionate leader</span><span lang="de">Authentisch führen, mit Leidenschaft</span></p>
           <a class="pill" href="#about"><span lang="en">Read more</span><span lang="de">Mehr erfahren</span></a>
         </div>
-        <svg class="art dusk" viewBox="1040 610 340 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+        <img class="art" src="images/tile-about.jpg" width="1200" height="744" alt="Mike standing on a rocky mountain ridge" data-alt="Mike standing on a rocky mountain ridge|Mike auf einem felsigen Berggrat">
       </article>
       <article class="tile glass">
         <div class="words">
@@ -115,13 +68,13 @@
           <p><span lang="en">A creative &amp; technical fusion</span><span lang="de">Kreativität und Technik vereint</span></p>
           <a class="pill" href="#cv"><span lang="en">View CV</span><span lang="de">Lebenslauf ansehen</span></a>
         </div>
-        <svg class="art noon" viewBox="560 290 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>
+        <img class="art" src="images/tile-cv.svg" width="1200" height="743" alt="">
       </article>
-      <article class="tile glass">
+      <article class="tile glass solar">
         <div class="words">
           <h2><span lang="en">Solar</span><span lang="de">Solar</span></h2>
           <p><span lang="en">Solar meets thermal</span><span lang="de">Solar trifft Wärme</span></p>
-          <p class="where"><mark class="todo"><span lang="en">Link to the website</span><span lang="de">Link zur Website</span></mark></p>
+          <p class="where"><span class="soon"><span lang="en">Link coming soon</span><span lang="de">Link folgt in Kürze</span></span></p>
         </div>
         <div class="art photo"><img src="images/solar.jpg" width="742" height="882" alt="Front and back of a solar panel, with heat channels across the back" data-alt="Front and back of a solar panel, with heat channels across the back|Vorder- und Rückseite eines Solarmoduls mit Wärmekanälen auf der Rückseite"></div>
       </article>
@@ -129,7 +82,7 @@
         <div class="words">
           <h2><span lang="en">EV battery cooling</span><span lang="de">EV-Batteriekühlung</span></h2>
           <p><span lang="en">Moving people sustainably</span><span lang="de">Menschen nachhaltig bewegen</span></p>
-          <p class="where"><mark class="todo"><span lang="en">Link to the website</span><span lang="de">Link zur Website</span></mark></p>
+          <p class="where"><span class="soon"><span lang="en">Link coming soon</span><span lang="de">Link folgt in Kürze</span></span></p>
         </div>
         <div class="art photo"><img src="images/ev-battery-cooling.jpg" width="1200" height="719" alt="Metal battery housing for an electric vehicle, with stamped cooling channels" data-alt="Metal battery housing for an electric vehicle, with stamped cooling channels|Batteriegehäuse aus Metall für ein Elektrofahrzeug, mit geprägten Kühlkanälen"></div>
       </article>
@@ -137,34 +90,17 @@
         <div class="words">
           <h2><span lang="en">Industrial Design</span><span lang="de">Industriedesign</span></h2>
           <p><span lang="en">Stanley Black &amp; Decker projects</span><span lang="de">Projekte für Stanley Black &amp; Decker</span></p>
-          <p class="where"><mark class="todo"><span lang="en">Link to the website</span><span lang="de">Link zur Website</span></mark></p>
+          <p class="where"><span class="soon"><span lang="en">Link coming soon</span><span lang="de">Link folgt in Kürze</span></span></p>
         </div>
-        <svg class="art fall" viewBox="0 0 480 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <svg width="480" height="297" viewBox="0 545 480 297" preserveAspectRatio="xMidYMid slice"><use href="#world"/></svg>
-          <path d="M0 236h480v61H0z" fill="#8a4a2c"/><path d="M0 236h480v9H0z" fill="#e0a06c"/><path d="M0 268h480v3H0z" opacity=".18"/>
-          <path d="m286 262 26-104 134 0 18 104z" transform="translate(0 -8)" fill="#fff8ea"/><path d="M338 176h76M334 194h60M392 216c0-14 30-14 30 0s-30 14-30 0zM330 238l14-28 30 0 12 28z" stroke="#3f6fb0" stroke-width="3" fill="none"/>
-          <ellipse cx="166" cy="242" rx="80" ry="7" opacity=".28"/>
-          <path d="M62 82h118q14 0 14 14v36q0 14-14 14H84q-26 0-26-32t4-32z" fill="#2f7f8c"/><path d="M62 82h118q14 0 14 14v10H58q0-24 4-24z" fill="#58b0b8"/>
-          <path d="M194 90h26l14 10v28l-14 10h-26z" fill="#2a2230"/><path d="M234 108h52v7h-52z" fill="#c9d3da"/><path d="M194 90h26l14 10h-40z" fill="#5a5062"/>
-          <path d="M94 146h48l8 60H98z" fill="#2f7f8c"/><path d="M124 146h18l8 60h-18z" fill="#22606b"/><path d="M142 146h16q0 18-13 22z" fill="#2a2230"/>
-          <path d="M84 204h84q8 0 8 8v28H76v-28q0-8 8-8z" fill="#2a2230"/><path d="M84 204h84q8 0 8 8v4H76v-4q0-8 8-8z" fill="#5a5062"/><path d="M72 92h26v5H72zM72 101h26v5H72z" fill="#22606b"/>
-        </svg>
+        <img class="art" src="images/tile-industrial-design.jpg" width="1200" height="675" alt="Yellow and black DeWalt power tool on a white surface" data-alt="Yellow and black DeWalt power tool on a white surface|Gelb-schwarzes DeWalt-Elektrowerkzeug auf einer weißen Fläche">
       </article>
       <article class="tile glass">
         <div class="words">
           <h2><span lang="en">Photography</span><span lang="de">Fotografie</span></h2>
           <p><span lang="en">Published by Nikon</span><span lang="de">Veröffentlicht von Nikon</span></p>
-          <p class="where"><mark class="todo"><span lang="en">Link to the website</span><span lang="de">Link zur Website</span></mark></p>
+          <p class="where"><span class="soon"><span lang="en">Link coming soon</span><span lang="de">Link folgt in Kürze</span></span></p>
         </div>
-        <svg class="art night" viewBox="0 0 480 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <svg width="480" height="297" viewBox="560 330 700 433" preserveAspectRatio="xMidYMid slice"><use href="#world"/></svg>
-          <path d="M214 238h52l58 59h-22l-46-45v45h-32v-45l-46 45h-22z" fill="#050b14"/>
-          <path d="M176 62h34l10-20h40l10 20h64q18 0 18 18v142q0 18-18 18H146q-18 0-18-18V80q0-18 18-18z" fill="#1b2430"/><path d="M176 62h34l10-20h40l10 20h64q18 0 18 18v8H128v-8q0-18 18-18z" fill="#3d4a5a"/>
-          <path d="M224 50h32v14h-32z" fill="#0a111a"/><path d="M146 52h26v10h-26zM296 54h30v8h-30z" fill="#0a111a"/>
-          <rect x="142" y="98" width="156" height="118" rx="6" fill="#050b14"/>
-          <svg class="dawn" x="148" y="104" width="144" height="106" viewBox="700 270 520 383" preserveAspectRatio="xMidYMid slice"><path d="M0 0h1440v900H0z" fill="var(--sky2)"/><use href="#world"/></svg>
-          <circle cx="326" cy="150" r="17" fill="#3d4a5a"/><circle cx="326" cy="150" r="7" fill="#1b2430"/><circle cx="326" cy="110" r="6" fill="var(--wall-lit)"/><path d="M314 184h24v8h-24zM314 200h24v8h-24z" fill="#3d4a5a"/>
-        </svg>
+        <img class="art" src="images/tile-photography.jpg" width="1200" height="748" alt="Person in a white coat looking back with a smile on a city street" data-alt="Person in a white coat looking back with a smile on a city street|Person im weißen Mantel, die sich auf einer Straße in der Stadt lächelnd umdreht">
       </article>
     </div>
   </section>
@@ -200,19 +136,186 @@
   </section>
 
   <section class="view" id="cv" data-title="CV · Mike DeGregory|Lebenslauf · Mike DeGregory">
-    <div class="page glass">
-      <h1 tabindex="-1"><span lang="en">CV</span><span lang="de">Lebenslauf</span></h1>
-      <h2><span lang="en">Experience</span><span lang="de">Berufserfahrung</span></h2>
-      <ol class="cv">
-        <li><p class="when"><mark class="todo"><span lang="en">Dates</span><span lang="de">Zeitraum</span></mark></p><div><h3><mark class="todo"><span lang="en">Current role, company</span><span lang="de">Aktuelle Position, Firma</span></mark></h3><p><mark class="todo"><span lang="en">What you do there.</span><span lang="de">Was du dort machst.</span></mark></p></div></li>
-        <li><p class="when"><mark class="todo"><span lang="en">Dates</span><span lang="de">Zeitraum</span></mark></p><div><h3><mark class="todo"><span lang="en">Earlier role, company</span><span lang="de">Frühere Position, Firma</span></mark></h3><p><mark class="todo"><span lang="en">What you did, and a result worth knowing.</span><span lang="de">Was du gemacht hast, mit einem wichtigen Ergebnis.</span></mark></p></div></li>
-      </ol>
-      <h2><span lang="en">Education</span><span lang="de">Ausbildung</span></h2>
-      <ol class="cv">
-        <li><p class="when"><mark class="todo"><span lang="en">Dates</span><span lang="de">Zeitraum</span></mark></p><div><h3><mark class="todo"><span lang="en">Degree or program, school</span><span lang="de">Abschluss, Hochschule</span></mark></h3><p><mark class="todo"><span lang="en">Focus or thesis.</span><span lang="de">Schwerpunkt oder Abschlussarbeit.</span></mark></p></div></li>
-      </ol>
-      <h2><span lang="en">Skills and languages</span><span lang="de">Kenntnisse und Sprachen</span></h2>
-      <p><mark class="todo"><span lang="en">Your main skills, and the languages you speak.</span><span lang="de">Deine wichtigsten Kenntnisse und die Sprachen, die du sprichst.</span></mark></p>
+    <!-- A timeline, newest first. Copy an <li> to add an entry. -->
+    <div class="cv">
+      <h1 class="hidden" tabindex="-1"><span lang="en">CV</span><span lang="de">Lebenslauf</span></h1>
+      <section class="part">
+        <h2 class="glass"><span lang="en">Experience</span><span lang="de">Berufserfahrung</span></h2>
+        <ol class="line">
+        <li>
+          <p class="when glass"><span lang="en">Apr 2024 to today</span><span lang="de">Apr. 2024 bis heute</span></p>
+          <article class="glass">
+            <h3>Sr. Program Manager</h3>
+            <p class="org"><b>Mubea</b> · <span lang="en">Attendorn, Germany</span><span lang="de">Attendorn, Deutschland</span></p>
+            <ul>
+              <li><span lang="en">Responsible for €21.5M revenue PVT product line, budget, and €1.5M in equipment investments, from initiative through technology readiness, delivery, and launch</span><span lang="de">Verantwortung für die PVT-Produktlinie mit 21,5&nbsp;Mio.&nbsp;€ Umsatz, das Budget und 1,5&nbsp;Mio.&nbsp;€ an Anlageninvestitionen, von der Initiative über die Technologiereife bis zu Lieferung und Markteinführung</span></li>
+              <li><span lang="en">Launch clean energy programs: 3 electric vehicle (EV) Li-ion battery cooling systems, 2 solar-thermal energy innovations, and 1 AI data center cooling solution</span><span lang="de">Einführung von Programmen für saubere Energie: 3 Kühlsysteme für Li-Ionen-Batterien in Elektrofahrzeugen, 2 solarthermische Innovationen und 1 Kühllösung für KI-Rechenzentren</span></li>
+              <li><span lang="en">Establish and standardize program governance models and chair executive steering committees in a matrix organization across Germany, Mexico, Slovakia, and the U.S.</span><span lang="de">Aufbau und Standardisierung von Governance-Modellen für Programme sowie Leitung von Lenkungsausschüssen auf Führungsebene in einer Matrixorganisation in Deutschland, Mexiko, der Slowakei und den USA</span></li>
+              <li><span lang="en">Lead and train junior project managers for alternative energy products</span><span lang="de">Führung und Schulung von Nachwuchskräften im Projektmanagement für alternative Energieprodukte</span></li>
+              <li><span lang="en">Owned replacement of UV spray coating with dielectric film, designing and delivering an automated film application and inspection cell with €4.6M CAPEX avoided</span><span lang="de">Gesamtverantwortung für den Ersatz der UV-Sprühbeschichtung durch dielektrische Folie, einschließlich Konzeption und Umsetzung einer automatisierten Zelle für Folienauftrag und Prüfung; 4,6&nbsp;Mio.&nbsp;€ CAPEX vermieden</span></li>
+              <li><span lang="en">Translated customer needs into 3 equipment investment business cases with €105M program savings; applied Lean methodology to cut equipment launch time by 38%</span><span lang="de">Übersetzung von Kundenanforderungen in 3 Business Cases für Anlageninvestitionen mit 105&nbsp;Mio.&nbsp;€ Programmeinsparungen; Verkürzung der Anlaufzeit von Anlagen um 38&nbsp;% mit Lean-Methoden</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">Jun 2023 to Mar 2024</span><span lang="de">Juni 2023 bis März 2024</span></p>
+          <article class="glass">
+            <h3>Resident Program Manager/Sales Engineer</h3>
+            <p class="org"><b>Mubea</b> · <span lang="en">Germany &amp; South Korea</span><span lang="de">Deutschland &amp; Südkorea</span></p>
+            <ul>
+              <li><span lang="en">Won €1.2B lifetime sourcing contract for the best-selling EV truck in the U.S.</span><span lang="de">Gewinn eines Liefervertrags über 1,2&nbsp;Mrd.&nbsp;€ Gesamtlaufzeitvolumen für den meistverkauften Elektro-Pickup in den USA</span></li>
+              <li><span lang="en">Directed 115+ team members across Germany, Korea, Mexico, Slovakia, and the U.S., with regular reporting and customer escalations to C-suite executives</span><span lang="de">Leitung von über 115 Teammitgliedern in Deutschland, Korea, Mexiko, der Slowakei und den USA, mit regelmäßigen Berichten und Kundeneskalationen an die oberste Führungsebene</span></li>
+              <li><span lang="en">Coordinated global supply strategy across greenfield and brownfield plants in Mexico and Slovakia, integrating Lean management and shop floor automation</span><span lang="de">Koordination der globalen Lieferstrategie für Greenfield- und Brownfield-Werke in Mexiko und der Slowakei, einschließlich Lean Management und Automatisierung in der Fertigung</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">Oct 2022 to Jun 2023</span><span lang="de">Okt. 2022 bis Juni 2023</span></p>
+          <article class="glass">
+            <h3>Business Development Manager</h3>
+            <p class="org"><b>Mubea</b> · <span lang="en">Auburn Hills, U.S.</span><span lang="de">Auburn Hills, USA</span></p>
+            <ul>
+              <li><span lang="en">Secured €85M+ in total contract value, from RFQ to nomination through complex OEM and supplier contract negotiation and balancing value-add product features</span><span lang="de">Sicherung von über 85&nbsp;Mio.&nbsp;€ Gesamtauftragswert, von der Angebotsanfrage bis zur Nominierung, durch komplexe Vertragsverhandlungen mit OEMs und Zulieferern und die Abwägung wertsteigernder Produktmerkmale</span></li>
+              <li><span lang="en">Analyzed market trends and conducted data analysis studies to identify new customers in parallel with securing business with existing customers</span><span lang="de">Analyse von Markttrends und Durchführung von Datenanalysen zur Identifikation neuer Kunden, parallel zur Sicherung des Geschäfts mit Bestandskunden</span></li>
+              <li><span lang="en">Established and managed new prospect pipeline of Tier 1 relationships through events, trade shows, and LinkedIn networking</span><span lang="de">Aufbau und Pflege einer neuen Pipeline von Tier-1-Kontakten über Veranstaltungen, Messen und LinkedIn</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">Mar 2022 to Oct 2022</span><span lang="de">März 2022 bis Okt. 2022</span></p>
+          <article class="glass">
+            <h3>Project Engineer</h3>
+            <p class="org"><b>Mubea</b> · <span lang="en">Auburn Hills, U.S.</span><span lang="de">Auburn Hills, USA</span></p>
+            <ul>
+              <li><span lang="en">Responsible for 10+ customer relationships; managed 4 cold plate and Li-ion battery structure technology customer programs</span><span lang="de">Verantwortung für über 10 Kundenbeziehungen; Leitung von 4 Kundenprogrammen für Kühlplatten und Li-Ionen-Batteriestrukturen</span></li>
+              <li><span lang="en">Shaped and customized product offerings to align with pre-sales and customer needs, ensuring product requirements are met and opportunities are won</span><span lang="de">Gestaltung und Anpassung des Produktangebots an Pre-Sales- und Kundenanforderungen, um Produktanforderungen zu erfüllen und Aufträge zu gewinnen</span></li>
+              <li><span lang="en">Launched 2 Li-ion EV battery cooling plates in Germany and Türkiye</span><span lang="de">Markteinführung von 2 Kühlplatten für Li-Ionen-Batterien von Elektrofahrzeugen in Deutschland und der Türkei</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">Oct 2021 to Mar 2022</span><span lang="de">Okt. 2021 bis März 2022</span></p>
+          <article class="glass">
+            <h3>Project Manager</h3>
+            <p class="org"><b>Fränkische Group</b> · <span lang="en">Auburn Hills, U.S.</span><span lang="de">Auburn Hills, USA</span></p>
+            <ul>
+              <li><span lang="en">Led 50+ cross-functional team members across 5 countries to deliver fluid management systems for battery energy storage systems and EVs</span><span lang="de">Leitung von über 50 Mitgliedern funktionsübergreifender Teams in 5 Ländern zur Lieferung von Fluidmanagementsystemen für Batteriespeicher und Elektrofahrzeuge</span></li>
+              <li><span lang="en">Owned crisis management for 3 product recalls; drove product containment, redesign, retool, and relaunch within 8 weeks of discovery</span><span lang="de">Verantwortung für das Krisenmanagement bei 3 Produktrückrufen; Eindämmung, Neukonstruktion, Werkzeuganpassung und Wiedereinführung innerhalb von 8 Wochen nach Entdeckung</span></li>
+              <li><span lang="en">Rebuilt customer relationships and trust during recall via on-site project residency in San Francisco, securing a new €25M award for a battery energy storage system</span><span lang="de">Wiederaufbau von Kundenbeziehungen und Vertrauen während des Rückrufs durch Projektarbeit vor Ort in San Francisco; Gewinn eines neuen Auftrags über 25&nbsp;Mio.&nbsp;€ für ein Batteriespeichersystem</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">Nov 2020 to Oct 2021</span><span lang="de">Nov. 2020 bis Okt. 2021</span></p>
+          <article class="glass">
+            <h3>Project Manager</h3>
+            <p class="org"><b>Coastal Automotive</b> · <span lang="en">Rochester Hills, U.S.</span><span lang="de">Rochester Hills, USA</span></p>
+            <ul>
+              <li><span lang="en">Owned company-wide ERP deployment across 200+ users in the U.S. and Mexico, from vendor assessment and business process automation through training and adoption</span><span lang="de">Verantwortung für die unternehmensweite ERP-Einführung für über 200 Personen in den USA und Mexiko, von der Anbieterbewertung und Prozessautomatisierung bis zu Schulung und Anwendung</span></li>
+              <li><span lang="en">Achieved a 39% reduction in change management duration year-over-year by integrating business processes with ERP (SQL) databases, UI, and workflow needs</span><span lang="de">Verkürzung der Dauer des Änderungsmanagements um 39&nbsp;% gegenüber dem Vorjahr durch die Verknüpfung von Geschäftsprozessen mit ERP-Datenbanken (SQL), Benutzeroberfläche und Arbeitsabläufen</span></li>
+              <li><span lang="en">Integrated PLEX and MachineMetrics on 35 machines to capture output data, deliver analytic dashboards, and reach a production/inventory tolerance of 1%</span><span lang="de">Integration von PLEX und MachineMetrics an 35 Maschinen zur Erfassung von Produktionsdaten, für Analyse-Dashboards und eine Produktions- und Bestandstoleranz von 1&nbsp;%</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">Nov 2018 to Nov 2020</span><span lang="de">Nov. 2018 bis Nov. 2020</span></p>
+          <article class="glass">
+            <h3>Design Release Engineer</h3>
+            <p class="org"><b>Coastal Automotive</b> · <span lang="en">Rochester Hills, U.S.</span><span lang="de">Rochester Hills, USA</span></p>
+            <ul>
+              <li><span lang="en">Reduced car accident concussion risk by 37% for occupants by leveraging CAE and FEA modeling to predict and analyze body movement</span><span lang="de">Senkung des Risikos einer Gehirnerschütterung bei Autounfällen um 37&nbsp;% für Insassen durch CAE- und FEA-Modelle zur Vorhersage und Analyse von Körperbewegungen</span></li>
+              <li><span lang="en">Designed and launched vehicle rollover crash safety solutions across 20+ programs and 100+ part numbers globally while incorporating Lean Six Sigma</span><span lang="de">Entwicklung und weltweite Einführung von Sicherheitslösungen für Fahrzeugüberschläge in über 20 Programmen und mit über 100 Teilenummern unter Einsatz von Lean Six Sigma</span></li>
+              <li><span lang="en">Coordinated and led teams on APQP, PPAP, DFMEA, PFMEA, and DVP&amp;R</span><span lang="de">Koordination und Leitung von Teams zu APQP, PPAP, DFMEA, PFMEA und DVP&amp;R</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">May 2018 to Nov 2018</span><span lang="de">Mai 2018 bis Nov. 2018</span></p>
+          <article class="glass">
+            <h3>Designer</h3>
+            <p class="org"><b>General Motors</b> · <span lang="en">Warren, U.S.</span><span lang="de">Warren, USA</span></p>
+            <ul>
+              <li><span lang="en">Surface modeled Class-A and B surfaces for 5 interior trim automotive parts</span><span lang="de">Flächenmodellierung von Class-A- und Class-B-Flächen für 5 Interieurteile im Automobilbereich</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">Jan 2018 to May 2018</span><span lang="de">Jan. 2018 bis Mai 2018</span></p>
+          <article class="glass">
+            <h3>Project Engineer</h3>
+            <p class="org"><b>Mubea</b> · <span lang="en">Auburn Hills, U.S.</span><span lang="de">Auburn Hills, USA</span></p>
+            <ul>
+              <li><span lang="en">Developed 10 business cases for automotive OEMs to reduce costs and vehicle weight across body-in-white components</span><span lang="de">Entwicklung von 10 Business Cases für Automobil-OEMs zur Senkung von Kosten und Fahrzeuggewicht bei Rohbaukomponenten</span></li>
+            </ul>
+          </article>
+        </li>
+        </ol>
+      </section>
+      <section class="part">
+        <h2 class="glass"><span lang="en">Education</span><span lang="de">Ausbildung</span></h2>
+        <ol class="line">
+        <li>
+          <p class="when glass"><span lang="en">Aug 2022 to Dec 2024</span><span lang="de">Aug. 2022 bis Dez. 2024</span></p>
+          <article class="glass">
+            <h3>Master of Business Administration (MBA)</h3>
+            <p class="org"><b>Wayne State University</b> · <span lang="en">Detroit, U.S. (hybrid)</span><span lang="de">Detroit, USA (hybrid)</span></p>
+            <ul>
+              <li><span lang="en">Concentration: Supply Chain Management</span><span lang="de">Schwerpunkt: Supply Chain Management</span></li>
+              <li><span lang="en">GPA: 3.73/4.0 (U.S. system)</span><span lang="de">Note: 3,73/4,0 (US-System)</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <p class="when glass"><span lang="en">Aug 2014 to May 2018</span><span lang="de">Aug. 2014 bis Mai 2018</span></p>
+          <article class="glass">
+            <h3>Bachelor of Science in Engineering Technology (BSET)</h3>
+            <p class="org"><b>Central Michigan University</b> · <span lang="en">Mount Pleasant, U.S.</span><span lang="de">Mount Pleasant, USA</span></p>
+            <ul>
+              <li><span lang="en">Major: Product Design (Mechanical) Engineering Technology</span><span lang="de">Hauptfach: Product Design (Mechanical) Engineering Technology</span></li>
+            </ul>
+          </article>
+        </li>
+        </ol>
+      </section>
+      <section class="part">
+        <h2 class="glass"><span lang="en">Skills</span><span lang="de">Kenntnisse</span></h2>
+        <ul class="line">
+        <li>
+          <h3 class="when glass"><span lang="en">Languages</span><span lang="de">Sprachen</span></h3>
+          <article class="glass">
+            <ul>
+              <li><span lang="en">English (native)</span><span lang="de">Englisch (Muttersprache)</span></li>
+              <li><span lang="en">German</span><span lang="de">Deutsch</span>
+                <ul>
+                  <li><span lang="en">B1: telc B1 achieved, certificate number</span><span lang="de">B1: telc B1 bestanden, Zertifikatsnummer</span> <span class="number">removed</span></li>
+                  <li><span lang="en">B2: expected April 2027</span><span lang="de">B2: voraussichtlich April 2027</span></li>
+                </ul>
+              </li>
+              <li><span lang="en">Spanish (A1)</span><span lang="de">Spanisch (A1)</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <h3 class="when glass"><span lang="en">Competencies</span><span lang="de">Kompetenzen</span></h3>
+          <article class="glass">
+            <ul>
+              <li><span lang="en"><b>Principles:</b> IATF 16949, ISO 9001, Lean Six Sigma, supply chain management</span><span lang="de"><b>Grundlagen:</b> IATF 16949, ISO 9001, Lean Six Sigma, Supply Chain Management</span></li>
+              <li><b>Software:</b> CATIA, CAD, Java, Jira, MS Project, Power BI, SAP, SQL</li>
+              <li><span lang="en"><b>Soft skills:</b> commitment, cross-cultural collaboration, customer-relationship building, proactive, strategic and tactical execution</span><span lang="de"><b>Soft Skills:</b> Engagement, interkulturelle Zusammenarbeit, Aufbau von Kundenbeziehungen, Eigeninitiative, strategische und operative Umsetzung</span></li>
+            </ul>
+          </article>
+        </li>
+        <li>
+          <h3 class="when glass"><span lang="en">Interests</span><span lang="de">Interessen</span></h3>
+          <article class="glass">
+            <ul>
+              <li><span lang="en">Traveling, weight lifting, cycling, technology, language learning, coffee</span><span lang="de">Reisen, Krafttraining, Radfahren, Technologie, Sprachenlernen, Kaffee</span></li>
+            </ul>
+          </article>
+        </li>
+        </ul>
+      </section>
+      <p class="pills"><a class="pill" href="#contact"><span lang="en">Get in touch</span><span lang="de">Kontakt aufnehmen</span></a></p>
     </div>
   </section>
 
@@ -220,8 +323,16 @@
     <div class="page glass">
       <h1 tabindex="-1"><span lang="en">Contact</span><span lang="de">Kontakt</span></h1>
       <dl class="contact">
-        <div><dt><span lang="en">Email</span><span lang="de">E-Mail</span></dt><dd><mark class="todo"><span lang="en">The address you want public</span><span lang="de">Die Adresse, die öffentlich sein soll</span></mark></dd></div>
-        <div><dt>LinkedIn</dt><dd><mark class="todo"><span lang="en">Link to your profile</span><span lang="de">Link zu deinem Profil</span></mark></dd></div>
+        <div><dt><span lang="en">Email</span><span lang="de">E-Mail</span></dt><dd class="mail">
+          <button type="button" class="pill" id="show-mail"><span lang="en">Click to show email</span><span lang="de">E-Mail anzeigen</span></button>
+          <form id="mail-check" autocomplete="off" hidden>
+            <label for="mail-sum"><span lang="en">Quick check that you are human: what is</span><span lang="de">Kurze Prüfung, ob du ein Mensch bist: Was ist</span> <b id="sum"></b>?</label>
+            <div class="pills"><input id="mail-sum" inputmode="numeric" maxlength="2" required><button class="pill"><span lang="en">Show email</span><span lang="de">Anzeigen</span></button></div>
+          </form>
+          <p id="mail-note" role="status"></p>
+          <noscript>Please use LinkedIn. / Bitte LinkedIn nutzen.</noscript>
+        </dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mikedegregory/" target="_blank" rel="noopener">linkedin.com/in/mikedegregory</a></dd></div>
         <div><dt><span lang="en">Location</span><span lang="de">Ort</span></dt><dd><span lang="en">Cologne, Germany</span><span lang="de">Köln, Deutschland</span></dd></div>
       </dl>
     </div>
@@ -230,9 +341,8 @@
 
 <footer class="glass">
   <p>© 2026 Mike DeGregory</p>
-  <p><span lang="en">Draft. Highlighted text is a placeholder.</span><span lang="de">Entwurf. Markierter Text ist ein Platzhalter.</span></p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

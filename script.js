@@ -12,6 +12,7 @@
     root.lang = lang;
     try { localStorage.setItem('lang', lang) } catch {}
     label();
+    queue();
   }
   function label() {
     document.querySelectorAll('[data-label]').forEach(e => e.setAttribute('aria-label', pick(e.dataset.label)));
@@ -37,8 +38,129 @@
     setMenu(false);
     label();
     scrollTo(0, 0);
+    queue();
     if (focus) view.querySelector('h1').focus({ preventScroll: true });
   }
+
+  // CV timeline. The date being read is dark, and it hands over just as the next date
+  // reaches its place at the top. The fill beside it glides after the scroll position.
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const parts = [...document.querySelectorAll('.part')].map(box => {
+    const track = document.createElement('div');
+    track.className = 'track';
+    track.append(document.createElement('i'));
+    box.append(track);
+    return { track, fill: track.firstChild, at: 0 };
+  });
+  const entries = [...document.querySelectorAll('.line > li')].map(box => ({ box, date: box.querySelector('.when') }));
+  let running = false, last = 0;
+
+  const place = () => ({ stop: parseFloat(getComputedStyle(entries[0].date).top), size: entries[0].date.offsetHeight });
+  const end = () => root.scrollHeight - innerHeight;
+  // How far down the window the reading line is when the page is scrolled to y.
+  // The last cards cannot reach the top, so near the end the line moves down to them.
+  function readingLine(y) {
+    const { stop, size } = place(), left = end() - y, zone = innerHeight * .6;
+    return stop + size / 2 + (left < zone ? (1 - Math.max(0, left) / zone) * (innerHeight - stop) : 0);
+  }
+
+  function step(time) {
+    if (view.id !== 'cv') { running = false; return }
+    const ease = calm.matches ? 1 : 1 - Math.exp(-Math.min(time - last, 50) / 110);
+    last = time;
+
+    // Measure everything first, then change styles, so the browser lays out only once.
+    const { stop, size } = place(), line = readingLine(scrollY);
+    const spots = entries.map(e => e.box.getBoundingClientRect());
+    const tracks = parts.map(p => p.track.getBoundingClientRect());
+
+    let now = 0;
+    spots.forEach((s, i) => { if (s.top <= line) now = i });
+    entries.forEach((e, i) => {
+      e.box.classList.toggle('now', i === now);
+      // A date pushed off its place fades with the scroll.
+      e.date.style.opacity = Math.min(1, Math.max(0, (spots[i].bottom - stop) / size)).toFixed(2);
+    });
+
+    let moving = false;
+    parts.forEach((p, i) => {
+      const goal = Math.min(tracks[i].height, Math.max(-160, line - tracks[i].top));
+      p.at += (goal - p.at) * ease;
+      if (Math.abs(goal - p.at) < .3) p.at = goal; else moving = true;
+      p.fill.style.transform = `translate3d(0,${(p.at - tracks[i].height).toFixed(1)}px,0)`;
+    });
+    running = moving;
+    if (moving) requestAnimationFrame(step);
+  }
+  const queue = () => { if (!running) { running = true; last = performance.now() - 16; requestAnimationFrame(step) } };
+  addEventListener('scroll', queue, { passive: true });
+
+  // Every date and section title is a button that glides to its place in the timeline.
+  const glide = y => scrollTo({ top: y, behavior: calm.matches ? 'auto' : 'smooth' });
+  function jump(box, go) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(...box.childNodes);
+    box.append(button);
+    button.addEventListener('click', go);
+  }
+  const topOf = box => box.getBoundingClientRect().top + scrollY;
+  // The first scroll position at which an entry becomes the one being read.
+  function startOf(entry) {
+    const top = topOf(entry.box);
+    let low = 0, high = end();
+    while (high - low > 1) {
+      const y = (low + high) / 2;
+      if (top - y <= readingLine(y)) high = y; else low = y;
+    }
+    return high;
+  }
+  entries.forEach((e, i) => jump(e.date, () => {
+    const next = entries[i + 1], y = topOf(e.box) - place().stop;
+    // Near the end of the page, stop before the next entry takes over.
+    glide(next ? Math.min(y, (startOf(e) + startOf(next)) / 2) : end());
+  }));
+  document.querySelectorAll('.part').forEach(box => {
+    const title = box.querySelector('h2');
+    jump(title, () => glide(topOf(box) - parseFloat(getComputedStyle(title).top)));
+  });
+
+  addEventListener('resize', queue);
+
+  // Email. The address is not in the page. It is put together here only after a real
+  // click and a right answer, which stops simple address collectors, not a determined one.
+  const mail = [72,79,68,64,72,79,71,72,72,73,93,85,86,93,65,77,117,81,90,89,80,86,21,95,82,83];
+  const ask = document.getElementById('show-mail'), check = document.getElementById('mail-check');
+  const answer = document.getElementById('mail-sum'), note = document.getElementById('mail-note');
+  let total;
+  function newSum() {
+    const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
+    total = a + b;
+    document.getElementById('sum').textContent = `${a} + ${b}`;
+    answer.value = '';
+    answer.focus();
+  }
+  ask.addEventListener('click', e => {
+    if (!e.isTrusted) return;
+    ask.hidden = true;
+    check.hidden = false;
+    newSum();
+  });
+  check.addEventListener('submit', e => {
+    e.preventDefault();
+    if (Number(answer.value) !== total) {
+      note.innerHTML = '<span lang="en">That was not right. Please try this one.</span><span lang="de">Das war nicht richtig. Bitte versuche es noch einmal.</span>';
+      newSum();
+      return;
+    }
+    const address = String.fromCharCode(...mail.map((n, i) => n ^ (37 + i)));
+    const link = document.createElement('a');
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+    check.hidden = true;
+    note.replaceChildren(link);
+    link.focus();
+  });
 
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
