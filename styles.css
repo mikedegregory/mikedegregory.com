@@ -81,7 +81,7 @@ main{width:min(1120px,100% - 24px);margin:auto}
 .view{padding-top:92px;scroll-margin-top:0}
 .hero{min-height:min(74vh,660px);padding-top:clamp(20px,5vh,56px);text-align:center;display:grid;gap:16px;align-content:start;justify-items:center}
 .hero h1{font-size:clamp(44px,8.5vw,84px)}
-.hero p{font-size:clamp(19px,2.4vw,24px);line-height:1.35;max-width:32em}
+.hero p{font-size:clamp(19px,2.4vw,24px);line-height:1.35;max-width:38em;text-wrap:balance}
 .pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:22px;background:var(--btn);color:var(--btn-ink);font-size:16px;font-weight:500;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff59}
 .pill:hover{opacity:.86}
@@ -102,6 +102,7 @@ main{width:min(1120px,100% - 24px);margin:auto}
 .page h1+h2{margin-top:0}
 .page .pills{justify-content:flex-start}
 .about{display:grid;gap:32px}
+.art svg{overflow:hidden}
 figure .art{aspect-ratio:.88}
 figcaption{margin-top:12px;font-size:15px}
 .prose{display:grid;gap:20px;align-content:start;font-size:20px;max-width:34em}
