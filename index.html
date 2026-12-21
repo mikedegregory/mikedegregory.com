@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike DeGregory</title>
+<meta name="claude:search" content="Draft of a personal website with sections for about, background, ventures, projects and contact. Opens on an illustrated mountain lake at sunrise. Unwritten details are highlighted as placeholders. Also called a portfolio or personal homepage.">
+<meta name="description" content="Mike DeGregory: background, ventures and projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Highlighted text (class="todo") is a placeholder. Replace the words and
+     remove the <mark> tags. Delete this banner before going live. -->
+<p class="draft">Draft. <mark class="todo">Highlighted text</mark> is waiting for Mike's details.</p>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="name" href="#top">Mike DeGregory</a>
+    <span class="links">
+      <a href="#about">About</a>
+      <a href="#background">Background</a>
+      <a href="#ventures">Ventures</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </span>
+  </nav>
+
+  <div class="intro" id="top">
+    <h1>Hi, I'm Mike DeGregory.</h1>
+    <p><mark class="todo">One sentence on what you do and where you're based.</mark></p>
+    <a class="button" href="#ventures">See my ventures</a>
+  </div>
+
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".62"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop class="w1" offset="0"/><stop class="w2" offset="1"/></linearGradient>
+      <g id="pine">
+        <path d="M-4 0h8v-24h-8z" fill="var(--trunk)"/>
+        <path d="M0-150C-8-120-20-104-26-98q8 2 12 0-10 26-28 40 10 2 18-1-10 22-30 37 30 12 54 12t54-12Q34-37 24-59q8 3 18 1-18-14-28-40 4 2 12 0C20-104 8-120 0-150z" fill="var(--pine)"/>
+        <path d="M0-150C8-120 20-104 26-98q-8 2-12 0 10 26 28 40-10 2-18-1 10 22 30 37Q30-12 8-10 16-60 0-150z" fill="var(--pine-lit)"/>
+      </g>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <circle cx="1110" cy="395" r="150" fill="var(--sun)" opacity=".18"/>
+    <circle cx="1110" cy="395" r="78" fill="var(--sun)"/>
+    <!-- far range -->
+    <path d="M0 560C90 520 150 470 230 455c60 10 100 50 170 55 80-20 130-95 215-120 60 15 95 70 160 92 70-10 120-60 190-74 80 12 130 74 200 82 80-8 130-60 190-66 40 8 60 20 85 30V640H0z" fill="var(--far)"/>
+    <!-- main peaks -->
+    <path d="M330 640C450 600 560 520 640 430c40-46 70-90 104-112 34 28 60 84 108 122 40 30 70 34 104 70 60 60 130 100 220 130z" fill="var(--mid)"/>
+    <path d="M744 318c34 28 60 84 108 122 40 30 70 34 104 70 60 60 130 100 220 130H850c-30-60-10-100-50-150-30-40-30-110-56-172z" fill="var(--mid-lit)"/>
+    <path d="M744 318c-22 14-44 40-68 70 20 4 30 18 46 10 14 14 26 6 36 24 12-8 24 2 40-8-20-34-34-74-54-96z" fill="var(--snow)"/>
+    <path d="M1000 640c90-30 150-100 220-150 26-18 44-34 66-40 50 30 90 70 154 92v98z" fill="var(--mid)"/>
+    <path d="M1286 450c50 30 90 70 154 92v98h-90c-10-70-50-120-64-190z" fill="var(--mid-lit)"/>
+    <!-- lake -->
+    <path d="M0 625h1440v200H0z" fill="url(#water)"/>
+    <g fill="var(--sun)"><path d="M1040 645h140q8 4 0 8h-140q-8-4 0-8zM1062 669h110q8 4 0 8h-110q-8-4 0-8zM1050 695h84q8 4 0 8h-84q-8-4 0-8zM1086 721h70q8 4 0 8h-70q-8-4 0-8z" opacity=".75"/></g>
+    <path d="M0 632c200-26 380-22 560-4-160 18-380 22-560 20z" fill="var(--shore)"/>
+    <!-- near land -->
+    <path d="M0 720c180-30 330-10 470 40 180 60 330 60 500 20 170-38 320-50 470-20v140H0z" fill="var(--hill)"/>
+    <path d="M730 900c10-50 60-58 130-66 60-8 74-20 40-32-20-8-16-14 10-22l16 0c-14 10-12 14 12 20 60 18 40 44-30 56-60 10-70 20-62 44z" fill="var(--path)"/>
+    <!-- cabin -->
+    <g>
+      <path d="M1150 790h120v14h-150z" fill="var(--pine)" opacity=".5"/>
+      <path d="M1160 728h100v68h-100z" fill="var(--wall)"/><path d="M1228 728h32v68h-32z" fill="var(--wall-lit)"/>
+      <path d="M1146 734l64-50 64 50z" fill="var(--roof)"/><path d="M1236 676h14v36l-14-12z" fill="var(--roof)"/>
+      <path d="M1174 748h24v22h-24z" fill="var(--glow)"/><path d="M1206 750h18v46h-18z" fill="var(--roof)"/>
+    </g>
+    <use href="#pine" transform="translate(1330 812) scale(1.25)"/><use href="#pine" transform="translate(1398 832) scale(1.6)"/>
+    <use href="#pine" transform="translate(1086 804) scale(.8)"/><use href="#pine" transform="translate(620 822) scale(.75)"/>
+    <use href="#pine" transform="translate(560 812) scale(1)"/><use href="#pine" transform="translate(120 770) scale(1.1)"/>
+    <use href="#pine" transform="translate(40 800) scale(1.6)"/><use href="#pine" transform="translate(200 780) scale(.8)"/>
+    <path d="M0 850c300-40 520 10 760 22 260 12 460-30 680-34v62H0z" fill="var(--front)"/>
+  </svg>
+</header>
+
+<main>
+  <section id="about" class="split">
+    <h2>About</h2>
+    <div class="lead">
+      <p><mark class="todo">Two or three sentences on who you are, what you work on now, and what you care about.</mark></p>
+      <p><mark class="todo">A line about life outside work, if you'd like one.</mark></p>
+    </div>
+  </section>
+
+  <section id="background" class="split tint">
+    <h2>Background</h2>
+    <ol class="timeline">
+      <li><mark class="todo">Dates</mark><div><h3><mark class="todo">Current role, company</mark></h3><p><mark class="todo">What you do there.</mark></p></div></li>
+      <li><mark class="todo">Dates</mark><div><h3><mark class="todo">Earlier role, company</mark></h3><p><mark class="todo">What you did, and a result worth knowing.</mark></p></div></li>
+      <li><mark class="todo">Dates</mark><div><h3><mark class="todo">Education or training</mark></h3><p><mark class="todo">School, program or certificate.</mark></p></div></li>
+    </ol>
+  </section>
+
+  <section id="ventures" class="deep">
+    <h2>Ventures</h2>
+    <!-- Copy one <article> to add a venture. -->
+    <div class="ventures">
+      <article><h3><mark class="todo">First venture</mark></h3><p><mark class="todo">What it does and who it's for.</mark></p><p class="meta"><mark class="todo">Your role, year started, link</mark></p></article>
+      <article><h3><mark class="todo">Second venture</mark></h3><p><mark class="todo">What it does and who it's for.</mark></p><p class="meta"><mark class="todo">Your role, year started, link</mark></p></article>
+    </div>
+  </section>
+
+  <section id="projects" class="split">
+    <h2>Projects</h2>
+    <!-- Copy one <li> to add a project. -->
+    <ul class="projects">
+      <li><h3><mark class="todo">First project</mark></h3><p><mark class="todo">What you made and why.</mark></p></li>
+      <li><h3><mark class="todo">Second project</mark></h3><p><mark class="todo">What you made and why.</mark></p></li>
+      <li><h3><mark class="todo">Third project</mark></h3><p><mark class="todo">What you made and why.</mark></p></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Get in touch</h2>
+    <p><mark class="todo">The email address you want public</mark></p>
+    <p><mark class="todo">LinkedIn or other profiles</mark></p>
+  </section>
+</main>
+
+<footer><span>© 2026 Mike DeGregory</span><a href="#top">Back to top</a></footer>
+</body>
+</html>
