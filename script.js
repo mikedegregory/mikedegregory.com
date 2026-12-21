@@ -5,7 +5,7 @@
   const main = document.querySelector('main'), footer = document.querySelector('footer');
   let view = views[0];
 
-  // Texts written as "English|Deutsch" in data-label and data-title.
+  // Texts written as "English|Deutsch" in data-label, data-alt and data-title.
   const pick = s => s.split('|')[root.lang === 'de' ? 1 : 0];
 
   function setLanguage(lang) {
@@ -15,6 +15,7 @@
   }
   function label() {
     document.querySelectorAll('[data-label]').forEach(e => e.setAttribute('aria-label', pick(e.dataset.label)));
+    document.querySelectorAll('[data-alt]').forEach(i => i.alt = pick(i.dataset.alt));
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === root.lang));
     document.title = pick(view.dataset.title);
   }

@@ -102,6 +102,9 @@ main{width:min(1120px,100% - 24px);margin:auto}
 .page h1+h2{margin-top:0}
 .page .pills{justify-content:flex-start}
 .about{display:grid;gap:32px}
+/* A product photo on white: the white blends into the pale blue behind it. */
+.photo{background:linear-gradient(#cfe9f8,#fff);padding:14px;isolation:isolate}
+.photo img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .art svg{overflow:hidden}
 figure .art{aspect-ratio:.88}
 figcaption{margin-top:12px;font-size:15px}
