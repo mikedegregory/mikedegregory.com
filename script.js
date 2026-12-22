@@ -31,7 +31,7 @@
   const lake = document.getElementById('lake'), still = matchMedia('(prefers-reduced-motion:reduce)');
   function playLake() {
     if (view.id !== 'home' || still.matches || navigator.connection?.saveData) { lake.pause(); return }
-    if (!lake.src) lake.src = matchMedia('(max-aspect-ratio:3/4)').matches ? 'video/lake-phone.mp4' : 'video/lake.mp4';
+    if (!lake.src) lake.src = matchMedia('(max-aspect-ratio:3/4)').matches ? 'video/lake-phone-2.mp4' : 'video/lake-2.mp4';
     lake.play().catch(() => {});
   }
   lake.addEventListener('playing', () => lake.classList.add('playing'));
