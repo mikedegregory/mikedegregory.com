@@ -20,6 +20,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:3px solid #0a62d6;outline-offset:3px}
 html[lang=en] body [lang=de],html[lang=de] body [lang=en]{display:none}
+.todo{background:#ffe27a;color:#14283d;padding:.05em .3em;border-radius:5px}
 .soon{font-size:16px;opacity:.72}
 
 /* The glass: frosted middle, bright rim, soft shadow. */
@@ -173,6 +174,14 @@ video.lake.playing{opacity:1}
 .mail form{display:grid;gap:12px;margin-bottom:12px;font-size:17px}
 .mail input{width:88px;min-height:44px;padding:0 16px;border:1.5px solid #0b1c2c80;border-radius:22px;background:#fff;color:inherit;font:inherit}
 .mail input:focus-visible{outline:3px solid #0a62d6;outline-offset:3px}
+/* Impressum and privacy policy */
+.legal h1{font-size:clamp(28px,6vw,52px);overflow-wrap:anywhere}
+.legal h2{font-size:21px;margin:32px 0 6px}
+.legal div h2:first-child{margin-top:0}
+.legal p{max-width:44em;margin:0 0 12px}
+.legal a{color:inherit;text-underline-offset:3px}
+.links{display:flex;gap:20px}
+.links a{color:inherit;text-underline-offset:3px;padding:12px 0;margin:-12px 0}
 footer{width:min(1120px,100% - 24px);margin:14px auto max(14px,env(safe-area-inset-bottom));border-radius:26px;padding:16px 24px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;font-size:14px}
 
 @media(min-width:720px){
