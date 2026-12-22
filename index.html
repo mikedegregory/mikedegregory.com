@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>
 /* Runs before the page draws, so the right language shows at once. */
 { let l; try { l = localStorage.getItem('lang') } catch {}
@@ -50,6 +50,9 @@
 
 <main>
   <section class="view" id="home" data-title="Mike DeGregory|Mike DeGregory">
+    <!-- The lake behind the home page. It stays in place while the page scrolls. -->
+    <picture class="lake"><source media="(max-aspect-ratio:3/4)" srcset="video/lake-phone.jpg"><img src="video/lake.jpg" alt=""></picture>
+    <video class="lake" id="lake" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="hero">
       <h1 tabindex="-1">Mike DeGregory</h1>
       <p><span lang="en">Authentic, driven business development and program management professional based in Cologne with creative and engineering backgrounds.</span><span lang="de">Authentisch und engagiert: Business Development und Programmmanagement aus Köln, mit kreativem und technischem Hintergrund.</span></p>
@@ -346,6 +349,6 @@
   <p>© 2026 Mike DeGregory</p>
 </footer>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

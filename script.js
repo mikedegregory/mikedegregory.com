@@ -27,6 +27,17 @@
     main.inert = footer.inert = open;
   }
 
+  // The home page video. Visitors who asked for less motion or less data keep the still picture.
+  const lake = document.getElementById('lake'), still = matchMedia('(prefers-reduced-motion:reduce)');
+  function playLake() {
+    if (view.id !== 'home' || still.matches || navigator.connection?.saveData) { lake.pause(); return }
+    if (!lake.src) lake.src = matchMedia('(max-aspect-ratio:3/4)').matches ? 'video/lake-phone.mp4' : 'video/lake.mp4';
+    lake.play().catch(() => {});
+  }
+  lake.addEventListener('playing', () => lake.classList.add('playing'));
+  still.addEventListener('change', playLake);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) playLake() });
+
   // The address decides the page: #home, #about, #cv or #contact.
   function show(focus) {
     view = views.find(v => '#' + v.id === location.hash) || views[0];
@@ -39,6 +50,7 @@
     label();
     scrollTo(0, 0);
     queue();
+    playLake();
     if (focus) view.querySelector('h1').focus({ preventScroll: true });
   }
 
