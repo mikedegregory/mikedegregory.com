@@ -163,7 +163,6 @@ video.lake.playing{opacity:1}
 .line article li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45}
 .line article ul:first-child{margin-top:0}
 .line article li ul{margin-top:9px}
-.number{white-space:nowrap}
 .contact>div{display:grid;gap:4px 24px;padding:22px 0;border-top:1px solid var(--line);font-size:20px}
 .contact dt{font-weight:600}
 .contact dd{overflow-wrap:anywhere}

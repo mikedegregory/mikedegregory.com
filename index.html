@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only this site's own files may load. After changing the small script below, its sha256 code here must be updated too. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HUHZbMhbylKPCWZqoPmQTqSRmXClSq9+RGgqeWAxqzY='; style-src 'self'; img-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mike DeGregory</title>
 <meta name="description" content="Mike DeGregory: about, CV, ventures, projects and contact. Auch auf Deutsch.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <script>
 /* Runs before the page draws, so the right language shows at once. */
 { let l; try { l = localStorage.getItem('lang') } catch {}
@@ -308,7 +310,7 @@
               <li><span lang="en">English (native)</span><span lang="de">Englisch (Muttersprache)</span></li>
               <li><span lang="en">German</span><span lang="de">Deutsch</span>
                 <ul>
-                  <li><span lang="en">B1: telc B1 achieved, certificate number</span><span lang="de">B1: telc B1 bestanden, Zertifikatsnummer</span> <span class="number">removed</span></li>
+                  <li><span lang="en">B1: telc B1 achieved</span><span lang="de">B1: telc B1 bestanden</span></li>
                   <li><span lang="en">B2: expected April 2027</span><span lang="de">B2: voraussichtlich April 2027</span></li>
                 </ul>
               </li>
