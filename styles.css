@@ -19,6 +19,8 @@ h1:focus{outline:none}
 a{color:inherit}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:3px solid #0a62d6;outline-offset:3px}
+/* See the small script in index.html. */
+.framed body{display:none!important}
 html[lang=en] body [lang=de],html[lang=de] body [lang=en]{display:none}
 .todo{background:#ffe27a;color:#14283d;padding:.05em .3em;border-radius:5px}
 .soon{font-size:16px;opacity:.72}
