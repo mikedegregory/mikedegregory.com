@@ -26,11 +26,12 @@ html[lang=en] body [lang=de],html[lang=de] body [lang=en]{display:none}
 /* The glass: frosted middle, bright rim, soft shadow. */
 .glass{position:relative;background:var(--frost);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
   box-shadow:0 18px 50px -18px var(--shade),inset 0 0 22px #ffffff80}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.05px;pointer-events:none;
   background:linear-gradient(135deg,var(--edge),var(--edge2) 32%,var(--edge2) 66%,var(--edge));
   -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 
 /* Top bar */
+.bar,footer.glass{background:#ffffff8c}
 .bar{position:fixed;z-index:30;top:max(10px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(1120px,100% - 24px);height:56px;border-radius:21px;padding:0 8px 0 22px;display:flex;align-items:center;gap:20px}
 .brand{font-weight:700;text-decoration:none;white-space:nowrap;margin-right:auto;line-height:44px}
 .top>ul{display:flex;gap:4px;white-space:nowrap}
@@ -181,7 +182,7 @@ video.lake.playing{opacity:1}
 .legal a{color:inherit;text-underline-offset:3px}
 .links{display:flex;gap:20px}
 .links a{color:inherit;text-underline-offset:3px;padding:12px 0;margin:-12px 0}
-footer{width:min(1120px,100% - 24px);margin:14px auto max(14px,env(safe-area-inset-bottom));border-radius:26px;padding:16px 24px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;font-size:14px}
+footer{width:min(1120px,100% - 24px);margin:14px auto max(14px,env(safe-area-inset-bottom));border-radius:21px;padding:16px 24px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;font-size:14px}
 
 @media(min-width:720px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -200,5 +201,5 @@ footer{width:min(1120px,100% - 24px);margin:14px auto max(14px,env(safe-area-ins
 /* The full menu bar needs 860px, most of all in German. */
 @media(max-width:859px){.top{display:none}.burger{display:grid}.bar{gap:8px}}
 @media(min-width:860px){.menu{display:none}}
-@media(prefers-reduced-transparency:reduce){.glass,.menu{background:#f4f9fd;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.glass,.bar,footer.glass,.menu{background:#f4f9fd;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
