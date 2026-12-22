@@ -27,6 +27,20 @@
     main.inert = footer.inert = open;
   }
 
+  // The Projects drop-down opens on hover, on a tap or from the keyboard.
+  const drop = document.getElementById('drop'), dropButton = drop.querySelector('button');
+  let hovering = false;
+  function setDrop(open) {
+    drop.classList.toggle('open', open);
+    dropButton.setAttribute('aria-expanded', open);
+  }
+  const hover = over => e => { if (e.pointerType === 'mouse') { hovering = over; setDrop(over) } };
+  drop.addEventListener('pointerenter', hover(true));
+  drop.addEventListener('pointerleave', hover(false));
+  dropButton.addEventListener('click', () => setDrop(hovering || !drop.classList.contains('open')));
+  drop.addEventListener('focusout', e => { if (!hovering && !drop.contains(e.relatedTarget)) setDrop(false) });
+  document.addEventListener('click', e => { if (!drop.contains(e.target)) setDrop(false) });
+
   // The home page video. Visitors who asked for less motion or less data keep the still picture.
   const lake = document.getElementById('lake'), still = matchMedia('(prefers-reduced-motion:reduce)');
   function playLake() {
@@ -46,6 +60,8 @@
       if (a.hash === '#' + view.id) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    drop.classList.toggle('here', view.id === 'design');
+    setDrop(false);
     setMenu(false);
     label();
     scrollTo(0, 0);
@@ -178,12 +194,13 @@
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   // A link to the page already showing changes no address, so close the menu here too.
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
-    if (a.hash === '#' + view.id) { setMenu(false); scrollTo(0, 0) }
+    if (a.hash === '#' + view.id) { setDrop(false); setMenu(false); scrollTo(0, 0) }
   }));
   addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drop.classList.contains('open')) { setDrop(false); dropButton.focus() }
     if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger.focus() }
   });
-  matchMedia('(min-width:720px)').addEventListener('change', () => setMenu(false));
+  matchMedia('(min-width:860px)').addEventListener('change', () => setMenu(false));
   addEventListener('hashchange', () => show(true));
   show(false);
 }

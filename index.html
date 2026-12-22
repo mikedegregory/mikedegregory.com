@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>
 /* Runs before the page draws, so the right language shows at once. */
 { let l; try { l = localStorage.getItem('lang') } catch {}
@@ -29,6 +29,14 @@
       <li><a href="#home"><span lang="en">Home</span><span lang="de">Startseite</span></a></li>
       <li><a href="#about"><span lang="en">About</span><span lang="de">Über mich</span></a></li>
       <li><a href="#cv"><span lang="en">CV</span><span lang="de">Lebenslauf</span></a></li>
+      <li class="drop" id="drop">
+        <button type="button" aria-expanded="false" aria-controls="projects"><span lang="en">Projects</span><span lang="de">Projekte</span><i></i></button>
+        <div class="sheet" id="projects"><ul>
+          <li><a href="#design"><span lang="en">Industrial Design</span><span lang="de">Industriedesign</span></a></li>
+          <li><span class="off" aria-disabled="true"><span lang="en">Solar</span><span lang="de">Solar</span> <small><span lang="en">Coming soon</span><span lang="de">Folgt in Kürze</span></small></span></li>
+          <li><span class="off" aria-disabled="true"><span lang="en">EV battery cooling</span><span lang="de">EV-Batteriekühlung</span> <small><span lang="en">Coming soon</span><span lang="de">Folgt in Kürze</span></small></span></li>
+        </ul></div>
+      </li>
       <li><a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a></li>
     </ul>
   </nav>
@@ -44,6 +52,13 @@
     <li><a href="#home"><span lang="en">Home</span><span lang="de">Startseite</span></a></li>
     <li><a href="#about"><span lang="en">About</span><span lang="de">Über mich</span></a></li>
     <li><a href="#cv"><span lang="en">CV</span><span lang="de">Lebenslauf</span></a></li>
+    <li><p><span lang="en">Projects</span><span lang="de">Projekte</span></p>
+      <ul>
+        <li><a href="#design"><span lang="en">Industrial Design</span><span lang="de">Industriedesign</span></a></li>
+        <li><span class="off" aria-disabled="true"><span lang="en">Solar</span><span lang="de">Solar</span> <small><span lang="en">Coming soon</span><span lang="de">Folgt in Kürze</span></small></span></li>
+        <li><span class="off" aria-disabled="true"><span lang="en">EV battery cooling</span><span lang="de">EV-Batteriekühlung</span> <small><span lang="en">Coming soon</span><span lang="de">Folgt in Kürze</span></small></span></li>
+      </ul>
+    </li>
     <li><a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a></li>
   </ul>
 </nav>
@@ -96,7 +111,7 @@
         <div class="words">
           <h2><span lang="en">Industrial Design</span><span lang="de">Industriedesign</span></h2>
           <p><span lang="en">Stanley Black &amp; Decker projects</span><span lang="de">Projekte für Stanley Black &amp; Decker</span></p>
-          <p class="where"><span class="soon"><span lang="en">Link coming soon</span><span lang="de">Link folgt in Kürze</span></span></p>
+          <a class="pill" href="#design"><span lang="en">View projects</span><span lang="de">Projekte ansehen</span></a>
         </div>
         <img class="art" src="images/tile-industrial-design.jpg" width="1200" height="675" alt="Yellow and black DeWalt power tool on a white surface" data-alt="Yellow and black DeWalt power tool on a white surface|Gelb-schwarzes DeWalt-Elektrowerkzeug auf einer weißen Fläche">
       </article>
@@ -325,6 +340,18 @@
     </div>
   </section>
 
+  <section class="view" id="design" data-title="Industrial Design · Mike DeGregory|Industriedesign · Mike DeGregory">
+    <h1 class="hidden" tabindex="-1"><span lang="en">Industrial Design</span><span lang="de">Industriedesign</span></h1>
+    <!-- Picture tiles. The first is full width. Copy a <div> to add one. -->
+    <div class="tiles shots">
+      <div class="tile glass"><img class="art" src="images/design-1.jpg" width="2000" height="1125" loading="lazy" alt="Two yellow and black DeWalt power tools seen from above" data-alt="Two yellow and black DeWalt power tools seen from above|Zwei gelb-schwarze DeWalt-Elektrowerkzeuge von oben"></div>
+      <div class="tile glass"><img class="art" src="images/design-2.jpg" width="1200" height="675" loading="lazy" alt="Yellow and black cordless power tool standing on its base" data-alt="Yellow and black cordless power tool standing on its base|Gelb-schwarzes Akku-Werkzeug, auf dem Fuß stehend"></div>
+      <div class="tile glass"><img class="art" src="images/design-3.jpg" width="1200" height="616" loading="lazy" alt="Two orange and gray handheld tools with metal clips" data-alt="Two orange and gray handheld tools with metal clips|Zwei orange-graue Handgeräte mit Metallclips"></div>
+      <div class="tile glass"><img class="art" src="images/design-4.jpg" width="1200" height="673" loading="lazy" alt="Black collar with fine chains, worn around the neck" data-alt="Black collar with fine chains, worn around the neck|Schwarzer Halsschmuck mit feinen Ketten, am Hals getragen"></div>
+      <div class="tile glass"><img class="art" src="images/design-5.jpg" width="1000" height="561" loading="lazy" alt="Black and white back piece with cut-out patterns, hanging from the collar" data-alt="Black and white back piece with cut-out patterns, hanging from the collar|Schwarz-weißer Rückenschmuck mit durchbrochenen Mustern, am Halsschmuck hängend"></div>
+    </div>
+  </section>
+
   <section class="view" id="contact" data-title="Contact · Mike DeGregory|Kontakt · Mike DeGregory">
     <div class="page glass">
       <h1 tabindex="-1"><span lang="en">Contact</span><span lang="de">Kontakt</span></h1>
@@ -349,6 +376,6 @@
   <p>© 2026 Mike DeGregory</p>
 </footer>
 
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
