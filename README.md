@@ -8,6 +8,7 @@ with nothing to install or build. It loads nothing from other companies' servers
 - `script.js` runs the language toggle, the phone menu, switching between pages, the CV timeline
   and the hidden email address.
 - `images/` holds the photos.
+- `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are the browser and phone icons.
 - `CNAME` connects the domain. Keep it.
 
 Every text appears twice in `index.html`, once in `<span lang="en">` and once in
