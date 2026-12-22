@@ -2,8 +2,8 @@
 :root{
   color-scheme:light;
   --ink:#0b1c2c;
-  --frost:#ffffffa8;
-  --panel:#ffffffd1;
+  --frost:#ffffffb3;
+  --panel:#ffffffb3;
   --edge:#ffffff; --edge2:#0b1c2c1c;
   --line:#0b1c2c2e;
   --btn:#0b1c2c; --btn-ink:#ffffff;
@@ -58,7 +58,7 @@ html[lang=en] body [lang=de],html[lang=de] body [lang=en]{display:none}
 .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* Phone menu: a sheet of glass, with the items dropping in one after another. */
-.menu{position:fixed;inset:0;z-index:20;visibility:hidden;opacity:0;padding:104px 34px 40px;overflow-y:auto;background:#ffffffc4;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);transition:opacity .25s,visibility 0s .25s}
+.menu{position:fixed;inset:0;z-index:20;visibility:hidden;opacity:0;padding:104px 34px 40px;overflow-y:auto;background:#ffffffb3;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);transition:opacity .25s,visibility 0s .25s}
 .menu a,.menu p{display:block;padding:12px 0;font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.02em;text-decoration:none}
 .menu li{opacity:0;transform:translateY(-18px);transition:opacity .15s,transform .15s}
 .menu-open .menu{visibility:visible;opacity:1;transition:opacity .25s}
@@ -81,7 +81,7 @@ main{width:min(1120px,100% - 24px);margin:auto}
 video.lake{opacity:0;transition:opacity .8s}
 video.lake.playing{opacity:1}
 #home::before{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(#0b1c2c80,#0b1c2c5c 55%,#0b1c2c1f);pointer-events:none}
-#home .tile{background:#ffffffc7}
+#home .tile{background:#ffffffb3}
 .hero h1,.hero p{color:#fff;text-shadow:0 1px 18px #0b1c2c73}
 .hero .pill{text-shadow:none}
 .hero{padding:clamp(28px,7vh,72px) 0 clamp(36px,7vh,72px);text-align:center;display:grid;gap:16px;align-content:start;justify-items:center}
@@ -93,7 +93,7 @@ video.lake.playing{opacity:1}
 .pill.clear{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #0b1c2c33}
 
 .tiles{display:grid;gap:14px}
-.tile{border-radius:17px;padding:10px;display:grid;grid-template-rows:1fr auto;gap:22px;text-align:center}
+.tile{border-radius:17px;padding:clamp(16px,2vw,22px);display:grid;grid-template-rows:1fr auto;gap:22px;text-align:center}
 .words{padding:30px 16px 0;display:grid;gap:10px;justify-items:center;align-content:start}
 .tile h2{font-size:clamp(30px,3.6vw,42px)}
 .tile .words p{font-size:18px}
@@ -101,7 +101,7 @@ video.lake.playing{opacity:1}
 .tile .pill{margin-top:4px}
 /* Industrial Design page: pictures only. */
 .shots .tile{grid-template-rows:auto}
-.art{display:block;width:100%;aspect-ratio:1.62;height:auto;object-fit:cover;border-radius:12.5px}
+.art{display:block;width:100%;aspect-ratio:1.62;height:auto;object-fit:cover;border-radius:10px}
 .shots .art{aspect-ratio:16/9}
 .shots [src*=design-3]{object-position:100%}
 
@@ -120,7 +120,7 @@ video.lake.playing{opacity:1}
 /* A product photo with a transparent background, on a see-through tint. */
 .photo{background:linear-gradient(#0095ff24,#0095ff00);padding:14px}
 /* Solar: a very, very light green fade. */
-.solar{background:linear-gradient(#ffffffd1,#f9fdfad1)}
+.solar{background:linear-gradient(#ffffffb3,#f9fdfab3)}
 .solar .photo{background:linear-gradient(#2ebd6b18,#2ebd6b00)}
 .photo img{display:block;width:100%;height:100%;object-fit:contain}
 .prose{display:grid;gap:20px;align-content:start;font-size:20px;max-width:34em}
